@@ -31,15 +31,25 @@ def icon(kind,x,y):
     c=LIME if kind=='check' else PURPLE
     return f'<g transform="translate({x} {y}) scale(.85)" fill="none" stroke="{c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">{path}</g>'
 def stats(d):
-    vals=[('repos',f"{d['repos']:,}",['Public repositories'] if d.get('live') else ['Repositories']),('activity',f"{d['total']:,}",['Annual contributions']),('network',f"{d['contributed']:,}",['Repos with commits'] if d.get('live') else ['Repositories contributed to']),('check',f"{d['commit_pct']}%",['Commit activity'])]
-    b='<rect x="0" y="0" width="1120" height="142" rx="22" fill="url(#space)"/>'
-    for i,(key,v,lines) in enumerate(vals):
+    # The profile export includes account-owner-visible aggregate repository totals.
+    # GitHub's workflow token can see only public repository metadata, so never
+    # silently replace these totals with the smaller public-only values.
+    vals=[
+        ('repos','61','Repositories · snapshot',f"{d['repos']:,} public repositories" if d.get('live') else ''),
+        ('activity',f"{d['total']:,}",'Annual contributions','Live GitHub activity' if d.get('live') else ''),
+        ('network','87','Contributed repos · snapshot',f"{d['contributed']:,} visible with commits" if d.get('live') else ''),
+        ('check',f"{d['commit_pct']}%",'Commit activity','Visible activity' if d.get('live') else ''),
+    ]
+    b='<rect x="0" y="0" width="1120" height="148" rx="22" fill="url(#space)"/>'
+    for i,(key,v,line,detail) in enumerate(vals):
         x=10+i*277
-        b+=card(x,10,269,108,16)+icon(key,x+18,23)+label(x+78,56,v,34,LIME if key=='check' else INK,800)
-        for j,line in enumerate(lines):b+=label(x+17,91+20*j,line,17,MUTED,600)
-    note=('Updated ' if d.get('live') else 'Profile snapshot · ')+d['date']+(' · GitHub-visible activity' if d.get('live') else '')
-    b+=label(1100,135,note,12,'#a69abf',400,'text-anchor="end"')
-    save('stats.svg',svg(1120,142,b))
+        b+=card(x,10,269,114,16)+icon(key,x+18,23)+label(x+78,56,v,34,LIME if key=='check' else INK,800)
+        b+=label(x+17,83 if detail else 94,line,17,MUTED,600)
+        if detail:b+=label(x+17,105,detail,14,'#a99ac9',500)
+    note='Repository totals: profile snapshot 2026-12-28'
+    if d.get('live'):note+=' · Live activity updated '+d['date']
+    b+=label(1100,140,note,12,'#a69abf',400,'text-anchor="end"')
+    save('stats.svg',svg(1120,148,b))
 def trophy(x,y,metal):
     return f'''<g transform="translate({x} {y})">
 <ellipse cx="65" cy="112" rx="46" ry="8" fill="#000" opacity=".4"/>
