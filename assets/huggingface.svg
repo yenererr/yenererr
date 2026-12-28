@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 180 48">
+<defs>
+<linearGradient id="space" x2="1" y2="1"><stop stop-color="#120a26"/><stop offset=".52" stop-color="#0b0719"/><stop offset="1" stop-color="#211033"/></linearGradient>
+<linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#43285b" stop-opacity=".85"/><stop offset=".38" stop-color="#231633" stop-opacity=".9"/><stop offset=".86" stop-color="#120a23" stop-opacity=".97"/><stop offset="1" stop-color="#49206d" stop-opacity=".95"/></linearGradient>
+<linearGradient id="edge" x2="1" y2="1"><stop stop-color="#e8abff"/><stop offset=".47" stop-color="#7650ab"/><stop offset="1" stop-color="#c061ff"/></linearGradient>
+<linearGradient id="bronze" x2=".9" y2="1"><stop stop-color="#ffeab0"/><stop offset=".22" stop-color="#e9a65a"/><stop offset=".57" stop-color="#945125"/><stop offset=".8" stop-color="#ffca7e"/><stop offset="1" stop-color="#925027"/></linearGradient>
+<linearGradient id="silver" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#abb9df"/><stop offset=".52" stop-color="#6f749a"/><stop offset=".78" stop-color="#eef2ff"/><stop offset="1" stop-color="#71769e"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#a44bff" stop-opacity=".30"/><stop offset="1" stop-color="#a44bff" stop-opacity="0"/></radialGradient>
+<filter id="shadow" x="-.3" y="-.3" width="1.6" height="1.8"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".55"/></filter>
+</defs><rect x="2" y="2" width="176" height="44" rx="22" fill="#2e1c47" stroke="#a367dd" stroke-width="1.5"/><path d="M20 5H160" stroke="#fff" stroke-opacity=".18" stroke-width="2" stroke-linecap="round"/><text x="90.0" y="31" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#f8f5ff" text-anchor="middle">Hugging Face  ↗</text></svg>
